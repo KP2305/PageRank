@@ -1,18 +1,21 @@
+"""Real data: PageRank of the 3,000-page web-Stanford subgraph (Iteration 3).
 
-import sys
-import os
+Owner: Krisha Patel.  Checked by: Krishnananda Das.
+Run from the repository root:  python src/run_real.py
+Reads data/bfs_subgraph.npz (committed). The SciPy comparison is in
+src/scipy_check.py.
+"""
 import numpy as np
 
-sys.path.insert(0, "/content/Iteration#3")
-
 import methods
+from config import SUBGRAPH_FILE
 
 
 # --------------------------------------------------
 # 1. Load the saved BFS subgraph
 # --------------------------------------------------
 
-data_path = "/content/Iteration#3/data/bfs_subgraph.npz"
+data_path = SUBGRAPH_FILE
 
 data = np.load(data_path, allow_pickle=True)
 

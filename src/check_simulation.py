@@ -1,12 +1,19 @@
+"""Simulation test on the six-page web (Iteration 3, Section 5).
 
-import sys
-import os
+Owner: Krisha Patel.  Checked by: Krishnananda Das.
+Run from the repository root:  python src/check_simulation.py
+Checks power iteration and Gaussian elimination against the known truth and
+numpy.linalg.eig, plots the six-page convergence, and runs the alpha = 0.99
+stress test. The random-surfer sample-size experiment and the report figures
+are produced by src/make_figures.py.
+"""
+import matplotlib
+matplotlib.use("Agg")
 import numpy as np
 import matplotlib.pyplot as plt
 
-sys.path.insert(0, "/content/Iteration#3")
-
 import methods
+from config import FIG_DIR
 
 
 # --------------------------------------------------
@@ -164,7 +171,10 @@ plt.xlabel("Iteration")
 plt.ylabel("L1 error")
 plt.title("PageRank Power Iteration Convergence")
 plt.grid(True)
-plt.show()
+FIG_DIR.mkdir(exist_ok=True)
+plt.savefig(FIG_DIR / "six_page_convergence.png", dpi=150, bbox_inches="tight")
+plt.close()
+print("Saved figures/six_page_convergence.png")
 
 
 # --------------------------------------------------
