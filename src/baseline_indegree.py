@@ -1,6 +1,6 @@
 """Baseline comparison: PageRank vs ranking pages by in-degree (final project).
 
-Owner: Krishnananda Das.  Checked by: Krisha Patel.
+Owner: Krisha Patel.  Checked by: Krishnananda Das.
 Run from the repository root:  python src/baseline_indegree.py
 
 The simplest way to rank pages is to count in-links. PageRank also weighs
