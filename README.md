@@ -88,7 +88,7 @@ docs/                       Iteration 2 and 3 reports (PDF), project plan, SNAP 
 | Six-page assumption checks | `python src/check_assumptions_sim.py` | 7 pass, 1 not applicable |
 | Monte Carlo error vs N | `python src/make_figures.py` | $0.0420\to0.0017$ for $N=10^3\to10^6$; slope $-0.48$ |
 | Real data PageRank | `python src/run_real.py` | 137 iterations; top page 226411 (score 0.0296) |
-| Real data vs SciPy | `python src/scipy_check.py` | $8.67\times10^{-19}$ (sparse iteration); vectorized solver about 70x faster (timing varies by machine) |
+| Real data vs SciPy | `python src/scipy_check.py` | $8.67\times10^{-19}$ (sparse iteration); vectorized solver about 65x faster in our run (timing varies by machine) |
 | Baseline (in-degree) | `python src/baseline_indegree.py` | Spearman $\rho=0.715$; top-10 overlap 7/10 |
 | Stress test, real data | `python src/sensitivity_alpha.py` | $\alpha=0.99$: 2,045 iterations vs 137 at $\alpha=0.85$ |
 
