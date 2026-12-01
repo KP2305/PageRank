@@ -1,0 +1,12 @@
+ alpha  iterations  bound log(eps/2)/log(alpha)  Spearman vs 0.85  top-10 overlap
+  0.50          34                           41            0.9618               6
+  0.60          46                           55            0.9765               9
+  0.70          64                           79            0.9891               9
+  0.80         101                          127            0.9982               9
+  0.85         137                          174            1.0000              10
+  0.90         208                          269            0.9968              10
+  0.95         415                          552            0.9812               7
+  0.99        2045                         2818            0.9350               2
+
+Stress test: alpha = 0.99 needs 2045 iterations against 137 at alpha = 0.85 (ratio 14.9).
+Saved figures/alpha_sensitivity.png

@@ -1,0 +1,35 @@
+SNAP WEB-STANFORD REAL DATA
+--------------------------------
+Number of pages: 3000
+Number of edges: 32667
+Dangling pages: 251
+Dangling percentage: 8.37 %
+
+PAGERANK RESULTS
+--------------------------------
+Alpha: 0.85
+Number of iterations: 137
+Sum of PageRank: 1.0
+Minimum PageRank: 5.9959440768039986e-05
+Maximum PageRank: 0.02957232445954421
+Final convergence error: 9.686957250340696e-13
+
+TOP 10 PAGES
+--------------------------------
+Rank 1: Page ID 226411, PageRank = 0.0295723245
+Rank 2: Page ID 192120, PageRank = 0.0063801040
+Rank 3: Page ID 234704, PageRank = 0.0061577119
+Rank 4: Page ID 65580, PageRank = 0.0059012653
+Rank 5: Page ID 173905, PageRank = 0.0051835247
+Rank 6: Page ID 161890, PageRank = 0.0051227869
+Rank 7: Page ID 112742, PageRank = 0.0050342500
+Rank 8: Page ID 145892, PageRank = 0.0050152896
+Rank 9: Page ID 151428, PageRank = 0.0048622134
+Rank 10: Page ID 60440, PageRank = 0.0048274128
+
+NUMERICAL CHECKS
+--------------------------------
+All scores are nonnegative: True
+PageRank sums to 1: True
+All scores are finite: True
+Convergence reached: True

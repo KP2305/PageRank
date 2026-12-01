@@ -1,0 +1,91 @@
+=== Step 1: adjacency matrix A and out-degrees d  (algorithm steps 1-2) ===
+A =
+ [[0. 0. 1. 0.]
+ [1. 0. 0. 0.]
+ [1. 1. 0. 0.]
+ [0. 1. 0. 0.]]
+d = [2. 2. 1. 0.]   (page 3 has d = 0: dangling)
+d vs exact                       max|diff| = 0.00e+00 rel = 0.00e+00
+
+=== Step 2: link matrix S  (algorithm step 3) ===
+S (exact) =
+  [        0,         0,         1,       1/4]
+  [      1/2,         0,         0,       1/4]
+  [      1/2,       1/2,         0,       1/4]
+  [        0,       1/2,         0,       1/4]
+column sums of S = [1. 1. 1. 1.]
+S vs exact fractions             max|diff| = 0.00e+00 rel = 0.00e+00
+
+=== Step 3: Google matrix G, alpha = 0.85  (algorithm step 4) ===
+(1 - alpha)/n = 3/80
+G (exact) =
+  [     3/80,      3/80,     71/80,       1/4]
+  [    37/80,      3/80,      3/80,       1/4]
+  [    37/80,     37/80,      3/80,       1/4]
+  [     3/80,     37/80,      3/80,       1/4]
+column sums of G = [1. 1. 1. 1.]   min G = 0.037500000000000006
+G vs exact fractions             max|diff| = 6.94e-18 rel = 1.33e-17
+
+=== Step 4: three steps of power iteration  (algorithm steps 5-6) ===
+x_0 = [0.25 0.25 0.25 0.25]   exact:   [1/4, 1/4, 1/4, 1/4]
+x_1 = [0.303125 0.196875 0.303125 0.196875]   sum = 1.000000000000
+      exact:   [97/320, 63/320, 97/320, 63/320]   exact sum = 1
+x_1 vs exact                     max|diff| = 2.78e-17 rel = 5.43e-17
+x_2 = [0.336992 0.208164 0.291836 0.163008]   sum = 1.000000000000
+      exact:   [8627/25600, 5329/25600, 7471/25600, 4173/25600]   exact sum = 1
+x_2 vs exact                     max|diff| = 5.55e-17 rel = 1.07e-16
+x_3 = [0.3202   0.215361 0.303831 0.160609]   sum = 1.000000000000
+      exact:   [655769/2048000, 441059/2048000, 124449/409600, 328927/2048000]   exact sum = 1
+x_3 vs exact                     max|diff| = 5.55e-17 rel = 1.70e-16
+
+=== Second-way check: Gaussian elimination, exact  (Q2) ===
+Multiply every equation by 80; augmented matrix [M | b]:
+  [       80,         0,       -68,       -17,         3]
+  [      -34,        80,         0,       -17,         3]
+  [      -34,       -34,        80,       -17,         3]
+  [        0,       -34,         0,        63,         3]
+  R1 <- R1 + (17/40) R0
+  R2 <- R2 + (17/40) R0
+after column 0:
+  [       80,         0,       -68,       -17,         3]
+  [        0,        80,   -289/10,   -969/40,    171/40]
+  [        0,       -34,    511/10,   -969/40,    171/40]
+  [        0,       -34,         0,        63,         3]
+  R2 <- R2 + (17/40) R1
+  R3 <- R3 + (17/40) R1
+after column 1:
+  [       80,         0,       -68,       -17,         3]
+  [        0,        80,   -289/10,   -969/40,    171/40]
+  [        0,         0, 15527/400, -55233/1600, 9747/1600]
+  [        0,         0, -4913/400, 84327/1600, 7707/1600]
+  R3 <- R3 + (4913/15527) R2
+after column 2:
+  [       80,         0,       -68,       -17,         3]
+  [        0,        80,   -289/10,   -969/40,    171/40]
+  [        0,         0, 15527/400, -55233/1600, 9747/1600]
+  [        0,         0,         0, 648741/15527, 104721/15527]
+x* (exact) =   [70760/216247, 45600/216247, 64980/216247, 34907/216247]
+x* (decimal) = [0.327218 0.21087  0.30049  0.161422]
+sum of x* = 1
+G x* - x* (exact) =   [0, 0, 0, 0]
+
+=== My own Gaussian elimination (methods.py) vs the exact answer ===
+my_gauss_solve vs exact x*       max|diff| = 1.11e-16 rel = 2.52e-16
+
+=== Power-iteration error against x* ===
+||x_0 - x*||_1 = 0.2554
+||x_1 - x*||_1 = 0.0762
+||x_2 - x*||_1 = 0.0227
+||x_3 - x*||_1 = 0.0157
+ratios of successive errors: [0.3  0.3  0.69]   (each should be <= alpha = 0.85)
+power iteration to tol 1e-13: 40 steps
+power iteration vs exact x*      max|diff| = 4.39e-15 rel = 1.32e-14
+
+=== Q4: numpy.linalg.eig (check only), normalization and sign ===
+eigenvalues of G: [ 1.    +0.j     -0.4034+0.2532j -0.4034-0.2532j  0.1692+0.j    ]
+moduli: [1.     0.4763 0.4763 0.1692]
+raw eigenvector (||v||_2 = 1): [0.632208 0.407415 0.580567 0.311878]   sum = 1.932068
+v / sum(v): [0.327218 0.21087  0.30049  0.161422]
+eig (normalized) vs exact x*     max|diff| = 2.22e-16 rel = 6.63e-16
+eig WITHOUT normalizing vs x*    max|diff| = 3.05e-01 rel = 9.32e-01
+eig, sign flipped, normalized    max|diff| = 2.22e-16 rel = 6.63e-16

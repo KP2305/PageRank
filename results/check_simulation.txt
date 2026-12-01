@@ -1,0 +1,56 @@
+Six-page adjacency matrix:
+[[0. 0. 1. 0. 1. 0.]
+ [1. 0. 0. 0. 0. 0.]
+ [1. 1. 0. 0. 0. 0.]
+ [0. 0. 1. 0. 1. 0.]
+ [0. 0. 0. 1. 0. 0.]
+ [0. 0. 0. 0. 0. 0.]]
+
+Link transition matrix S:
+[[0.         0.         0.5        0.         0.5        0.16666667]
+ [0.5        0.         0.         0.         0.         0.16666667]
+ [0.5        1.         0.         0.         0.         0.16666667]
+ [0.         0.         0.5        0.         0.5        0.16666667]
+ [0.         0.         0.         1.         0.         0.16666667]
+ [0.         0.         0.         0.         0.         0.16666667]]
+
+Google matrix G:
+[[0.025      0.025      0.45       0.025      0.45       0.16666667]
+ [0.45       0.025      0.025      0.025      0.025      0.16666667]
+ [0.45       0.875      0.025      0.025      0.025      0.16666667]
+ [0.025      0.025      0.45       0.025      0.45       0.16666667]
+ [0.025      0.025      0.025      0.875      0.025      0.16666667]
+ [0.025      0.025      0.025      0.025      0.025      0.16666667]]
+
+Reference PageRank:
+[0.21144669 0.11899106 0.22013345 0.21144669 0.2088559  0.02912621]
+
+Power iteration PageRank:
+[0.21144669 0.11899106 0.22013345 0.21144669 0.2088559  0.02912621]
+Iterations: 39
+Sum: 1.000000000000001
+Maximum error: 9.353628982466944e-15
+
+Gaussian elimination PageRank:
+[0.21144669 0.11899106 0.22013345 0.21144669 0.2088559  0.02912621]
+Maximum error: 2.7755575615628914e-17
+
+NumPy eigenvector PageRank:
+[0.21144669 0.11899106 0.22013345 0.21144669 0.2088559  0.02912621]
+Eigenvector maximum error: 1.3877787807814457e-16
+
+Estimated convergence slope: -0.7681698591738322
+Theoretical upper bound log(alpha): -0.16251892949777494
+Slope satisfies bound: True
+Every iteration sums to 1: True
+Saved figures/six_page_convergence.png
+
+Stress test (alpha = 0.99):
+Iterations: 48
+Sum of PageRank: 0.9999999999999989
+
+FINAL CHECKS
+Power iteration accurate: True
+Gaussian elimination accurate: True
+Every iteration sums to 1: True
+Eigenvector accurate: True

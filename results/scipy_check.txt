@@ -1,0 +1,12 @@
+Subgraph: n = 3000, m = 32667, dangling = 251
+Iterations: from-scratch loop 137, vectorized 137, SciPy sparse 137
+
+max |difference| between PageRank vectors:
+loop vs SciPy sparse iteration   max|diff| = 8.67e-19 rel = 1.07e-16
+loop vs SciPy direct solve       max|diff| = 1.83e-13 rel = 9.34e-12
+vectorized vs loop               max|diff| = 8.67e-19 rel = 1.07e-16
+vectorized vs SciPy direct solve max|diff| = 1.83e-13 rel = 9.34e-12
+
+machine epsilon x largest score = 6.6e-18
+run time: loop over pages 1.854 s, vectorized 0.024 s (speed-up x78)
+Same top-10 pages in all methods: True

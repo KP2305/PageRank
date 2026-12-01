@@ -1,0 +1,21 @@
+Six-page web: n = 6, alpha = 0.85
+
+[PASS] 1. A is a 0/1 matrix
+        repeated targets: False; max A_ij = 1
+[PASS] 2. Dangling pages redirected uniformly
+        dangling pages: 1 (page 5); max |column sum of S - 1| = 1.1e-16
+[PASS] 3. 0 < alpha < 1 and G > 0
+        alpha = 0.85; min G = 0.0250; (1-alpha)/n = 0.0250
+[PASS] 4. Uniform teleportation
+        max |(G - alpha S) - (1-alpha)/n| = 1.7e-17
+[PASS] 5. Markov property / time-homogeneity
+        100,000 steps, seed 0: max |visit frequency - x*| = 8.5e-04; 3*sqrt(p(1-p)/N) <= 3.9e-03  (rough guide: steps are correlated)
+[PASS] 6. Convergence to a unique PageRank vector
+        steps to tol 1e-13 from e_0, e_5, uniform, skewed: 42, 40, 39, 39; max pairwise l1 distance = 9.1e-15; max l1 distance to eigenvector = 2.7e-14
+[N/A ] 7. Subgraph represents the web
+        not applicable (the six-page graph is the whole web); dangling fraction = 1/6 = 16.7%; checked on the real data
+[PASS] 8. Floating-point arithmetic accurate enough
+        max |1^T x_k - 1| over every step of all four runs = 1.6e-15; max |column sum of G - 1| = 1.1e-16  (limit 1e-12)
+
+second-largest |eigenvalue| of G = 0.425  (alpha/2 = 0.425; bound alpha = 0.85)
+7 of 7 applicable checks passed; 1 not applicable.
