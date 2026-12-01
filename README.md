@@ -74,7 +74,7 @@ tests/                      test_methods.py (known answers, dangling pages, inva
 data/                       bfs_subgraph.npz (raw SNAP file is downloaded here, git-ignored)
 figures/                    every figure is produced by a script in src/
 results/                    saved output of run_all.py (created when you run it)
-docs/                       Iteration 2 and 3 reports (PDF), project plan, SNAP summaries
+docs/                       Iteration 2 and 3 reports, final report (PDF), project plan, SNAP summaries
 ```
 
 ## Reproducing the results
