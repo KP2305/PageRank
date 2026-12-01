@@ -56,9 +56,11 @@ def main():
     FIG_DIR.mkdir(exist_ok=True)
     fig, ax = plt.subplots(figsize=(7, 5))
     ax.loglog(indeg, x, "o", ms=3, alpha=0.4, label="pages")
+    offsets = {1: (-8, -16), 2: (-70, 14), 3: (10, -16)}   # keep labels apart
     for r, j in enumerate(order[:3], start=1):
         ax.annotate(f"PageRank #{r}", (indeg[j], x[j]), textcoords="offset points",
-                    xytext=(6, -10), fontsize=9)
+                    xytext=offsets[r], fontsize=9,
+                    arrowprops=dict(arrowstyle="-", lw=0.6, color="gray"))
     ax.set_xlabel("In-degree (number of in-links)")
     ax.set_ylabel(r"PageRank score $x^*_i$")
     ax.set_title(f"PageRank vs in-degree (n = {n}, Spearman $\\rho$ = {rho:.2f})")
