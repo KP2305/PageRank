@@ -1,0 +1,130 @@
+n = 3000, m = 32667; helper solver vs methods.my_pagerank_edges: max diff 1.0e-17, iterations 137 (reference 137)
+
+=== A. Q2: convergence rate and the second eigenvalue ===
+Eigenvalues of S with modulus 1: 20 (so |mu_2| = 1); largest modulus below 1: 0.9991
+Closed groups of pages (no link leaves, no dangling page): 15 groups with 78 pages, sizes [2, 2, 2, 2, 2, 3, 3, 4, 5, 6, 8, 9, 9, 9, 12]
+PageRank mass inside the closed groups at alpha = 0.85: 5.6%
+Hence |lambda_2(G)| = alpha * |mu_2| = alpha. Ratio of the last two successive differences at alpha = 0.85: 0.8454
+
+ alpha  iterations  k*ln(1/alpha)  worst-case bound  iterations/bound
+  0.50          34          23.57                41              0.83
+  0.60          46          23.50                55              0.83
+  0.70          64          22.83                79              0.81
+  0.80         101          22.54               127              0.80
+  0.85         137          22.27               174              0.79
+  0.90         208          21.91               269              0.77
+  0.95         415          21.29               552              0.75
+  0.99        2045          20.55              2818              0.73
+For comparison ln(1/eps) = 27.63.
+
+=== B. Q3: Kendall's tau between rankings for different alpha ===
+Kendall tau-b, all 3,000 pages (rows and columns are alpha):
+           0.50   0.60   0.70   0.80   0.85   0.90   0.95   0.99
+  0.50    1.000  0.963  0.921  0.868  0.836  0.793  0.733  0.645
+  0.60    0.963  1.000  0.958  0.905  0.872  0.829  0.766  0.676
+  0.70    0.921  0.958  1.000  0.947  0.913  0.869  0.806  0.713
+  0.80    0.868  0.905  0.947  1.000  0.966  0.922  0.857  0.761
+  0.85    0.836  0.872  0.913  0.966  1.000  0.955  0.890  0.793
+  0.90    0.793  0.829  0.869  0.922  0.955  1.000  0.934  0.836
+  0.95    0.733  0.766  0.806  0.857  0.890  0.934  1.000  0.901
+  0.99    0.645  0.676  0.713  0.761  0.793  0.836  0.901  1.000
+
+ alpha  tau vs 0.85  Spearman vs 0.85  tau on top-100  top-10  top-100
+  0.50       0.8358            0.9618          0.5591       6       82
+  0.60       0.8718            0.9765          0.6221       9       84
+  0.70       0.9131            0.9891          0.7019       9       87
+  0.80       0.9661            0.9982          0.8843       9       90
+  0.85       1.0000            1.0000          1.0000      10      100
+  0.90       0.9552            0.9968          0.7957      10       94
+  0.95       0.8895            0.9812          0.6115       7       88
+  0.99       0.7925            0.9350          0.2542       2       72
+Adjacent-alpha tau: 0.50->0.60: 0.963, 0.60->0.70: 0.958, 0.70->0.80: 0.947, 0.80->0.85: 0.966, 0.85->0.90: 0.955, 0.90->0.95: 0.934, 0.95->0.99: 0.901
+PageRank mass inside the closed groups: alpha 0.50: 3.4%, alpha 0.60: 3.7%, alpha 0.70: 4.1%, alpha 0.80: 4.9%, alpha 0.85: 5.6%, alpha 0.90: 6.8%, alpha 0.95: 10.2%, alpha 0.99: 26.5%
+Top-10 pages at alpha = 0.85 and their rank at alpha = 0.99: 226411: 1->3, 192120: 2->18, 234704: 3->43, 65580: 4->10, 173905: 5->39, 161890: 6->46, 112742: 7->48, 145892: 8->45, 151428: 9->49, 60440: 10->50
+
+=== C. Q4: PageRank against in-degree and HITS ===
+HITS power iteration: 35 iterations; top two eigenvalues of A A^T: 4153.21 and 1728.52; cosine with the dense eigenvector 1.00000000
+
+                         Kendall tau   Spearman rho   top-10   top-100
+      PageRank vs in-degree        0.533          0.715       7       55
+      PageRank vs HITS authority   0.032          0.041       2       25
+     in-degree vs HITS authority   0.344          0.472       2       67
+HITS hub vs out-degree: tau = 0.477
+
+Top 10 by each measure (page ID: ranks PageRank / in-degree / HITS authority)
+  PageRank:
+     226411  PR    1  indeg    1  HITS    2   (in-degree 895, out-degree 20)
+     192120  PR    2  indeg   81  HITS   67   (in-degree 73, out-degree 29)
+     234704  PR    3  indeg    3  HITS   60   (in-degree 163, out-degree 23)
+      65580  PR    4  indeg  109  HITS  176   (in-degree 47, out-degree 5)
+     173905  PR    5  indeg   92  HITS 1658   (in-degree 62, out-degree 1)
+     161890  PR    6  indeg    2  HITS    1   (in-degree 198, out-degree 39)
+     112742  PR    7  indeg    4  HITS   49   (in-degree 124, out-degree 24)
+     145892  PR    8  indeg   10  HITS   53   (in-degree 113, out-degree 23)
+     151428  PR    9  indeg    5  HITS   50   (in-degree 116, out-degree 25)
+      60440  PR   10  indeg    6  HITS   48   (in-degree 115, out-degree 25)
+  in-degree:
+     226411  PR    1  indeg    1  HITS    2   (in-degree 895, out-degree 20)
+     161890  PR    6  indeg    2  HITS    1   (in-degree 198, out-degree 39)
+     234704  PR    3  indeg    3  HITS   60   (in-degree 163, out-degree 23)
+     112742  PR    7  indeg    4  HITS   49   (in-degree 124, out-degree 24)
+     151428  PR    9  indeg    5  HITS   50   (in-degree 116, out-degree 25)
+     251990  PR   42  indeg    8  HITS   68   (in-degree 115, out-degree 8)
+     208542  PR   12  indeg    7  HITS   47   (in-degree 115, out-degree 21)
+      60440  PR   10  indeg    6  HITS   48   (in-degree 115, out-degree 25)
+      96358  PR   14  indeg    9  HITS   51   (in-degree 113, out-degree 12)
+     145892  PR    8  indeg   10  HITS   53   (in-degree 113, out-degree 23)
+  HITS authority:
+     161890  PR    6  indeg    2  HITS    1   (in-degree 198, out-degree 39)
+     226411  PR    1  indeg    1  HITS    2   (in-degree 895, out-degree 20)
+     199487  PR  617  indeg   22  HITS    3   (in-degree 105, out-degree 38)
+     205928  PR  615  indeg   23  HITS    4   (in-degree 105, out-degree 42)
+     263768  PR  612  indeg   34  HITS    5   (in-degree 105, out-degree 43)
+     155446  PR  614  indeg   17  HITS    6   (in-degree 105, out-degree 42)
+     164206  PR  616  indeg   19  HITS    7   (in-degree 105, out-degree 40)
+     258173  PR  598  indeg   33  HITS    8   (in-degree 105, out-degree 45)
+     151011  PR  589  indeg   16  HITS    9   (in-degree 105, out-degree 56)
+     144555  PR  596  indeg   14  HITS   10   (in-degree 105, out-degree 51)
+
+Share of the total score held by the top 10 / top 100 pages:
+        PageRank:   7.8% /  27.4%
+       in-degree:   6.3% /  30.3%
+  HITS authority:  14.0% /  68.7%
+Pages with non-negligible HITS authority (> 1e-9 of the maximum): 2921 of 3000
+Links among the 10 top HITS authorities: 73; among the 10 top PageRank pages: 28
+HITS authorities ranked 3-10: each has 105 in-links; 98 in-linkers are shared by all eight, 106 in total; those 106 hub pages hold 73% of the hub score (hub score normalized to sum 1)
+Median PageRank rank of those hub pages: 2664 of 3000
+PageRank top-5 pages: median hub rank and median out-degree of their in-linkers
+    page  226411: PR rank 1, HITS rank 2, in-linkers' median hub rank 569, median out-degree 10
+    page  192120: PR rank 2, HITS rank 67, in-linkers' median hub rank 553, median out-degree 10
+    page  234704: PR rank 3, HITS rank 60, in-linkers' median hub rank 1142, median out-degree 8
+    page   65580: PR rank 4, HITS rank 176, in-linkers' median hub rank 258, median out-degree 17
+    page  173905: PR rank 5, HITS rank 1658, in-linkers' median hub rank 2368, median out-degree 4
+Largest rank gaps between PageRank and HITS authority:
+    page   79225: PageRank rank  117, HITS rank 2959, in-degree 9, out-degree 8
+    page  276955: PageRank rank  132, HITS rank 2960, in-degree 8, out-degree 7
+    page   95366: PageRank rank   30, HITS rank 2849, in-degree 4, out-degree 2
+    page  229580: PageRank rank   31, HITS rank 2850, in-degree 4, out-degree 2
+    page  161798: PageRank rank  157, HITS rank 2971, in-degree 4, out-degree 1
+
+=== D. Q5: link farm and a TrustRank-style defense ===
+Target page 113638: PageRank rank 1498 of 3000 (score 1.74e-04) before the attack.
+Trusted seeds = the 30 top pages. Target rank with seed teleport, no farm: 2656
+
+ farm pages  PageRank rank of target  (score)       seed-teleport rank  (score)
+          0                    1498  (1.74e-04)                2656  (5.44e-06)
+         50                       2  (6.31e-03)                2145  (1.19e-05)
+        200                       1  (2.98e-02)                1947  (1.56e-05)
+       1000                       1  (1.27e-01)                1897  (1.74e-05)
+
+With 1000 farm pages: target plain/trust scores 1.268e-01 / 1.739e-05, trust-to-plain ratio 1.4e-04.
+Among the 50 highest-PageRank pages, the median trust-to-plain ratio is 4.36; the number of them with a ratio below the target's is 0 (0 means the target has the smallest ratio of the 50).
+Farm pages: median trust-to-plain ratio 9.8e-05.
+
+=== E. Q5: incremental update by warm start ===
+ new edges  fraction of m   cold start   warm start   saving   ||x_old - x_new||_1
+        33          0.1%          137          116     15%   0.0145
+       327          1.0%          137          126      8%   0.0633
+      1633          5.0%          131          128      2%   0.2093
+
+Done.
