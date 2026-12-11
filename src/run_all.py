@@ -19,6 +19,7 @@ SCRIPTS = [
     "scipy_check.py",            # library comparison on the real data
     "baseline_indegree.py",      # baseline: in-degree ranking
     "sensitivity_alpha.py",      # alpha sweep on the real data
+    "final_questions.py",        # required questions Q2-Q5 experiments
     "make_figures.py",           # Q3, Monte Carlo and real-data convergence figures
 ]
 
