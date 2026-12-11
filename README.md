@@ -66,6 +66,7 @@ src/
   scipy_check.py            real data: from-scratch vs SciPy sparse iteration and SciPy direct solve; timing
   baseline_indegree.py      baseline: PageRank vs in-degree ranking
   sensitivity_alpha.py      alpha sweep on the real data (iterations and ranking stability)
+  final_questions.py        final report questions Q2-Q5 experiments
   make_figures.py           Q3 convergence, Monte Carlo error vs N, real-data convergence
   download_data.py, build_subgraph.py, explore_snap.py   data acquisition and exploration
   pagerank_simulation.py    Iteration 2 six-page simulation (kept for reference)
