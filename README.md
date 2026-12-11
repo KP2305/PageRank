@@ -19,13 +19,14 @@ git clone https://github.com/KP2305/PageRank.git
 cd PageRank
 python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python src/run_all.py          # reproduces every number and figure (under a minute)
+python src/run_all.py          # reproduces the main experiments and report figures
 python -m pytest tests/        # unit tests (41 tests)
 ```
 
 Python 3.9 or newer is required. `run_all.py` needs only the committed file
-`data/bfs_subgraph.npz`; no download is necessary. Its output is saved in `results/`
-so it can be compared with the report.
+`data/bfs_subgraph.npz`; no download is necessary to reproduce the main experiments.
+The separate SNAP exploration script (`explore_snap.py`) requires downloading the raw
+dataset first. Output from `run_all.py` is saved in `results/` for comparison with the report.
 
 ## Data
 
